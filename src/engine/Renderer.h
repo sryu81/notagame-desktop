@@ -91,6 +91,7 @@ public:
     void setSkyConfig(const engine::sky::SkyConfig& c) { skyConfig_ = c; }
 
     void setFrameLight(const math::Vec3& dir, float ambient);
+    const math::Vec3& lightDir() const { return lightDir_; }
     void finish();
 
     void setShadowExtent(float halfSize) { shadowHalfSize_ = halfSize; }

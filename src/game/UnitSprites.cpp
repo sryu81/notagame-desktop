@@ -118,7 +118,7 @@ int UnitSprites::frameAt(const sprite::Clip& c, float time, float clipDuration) 
     return std::min(static_cast<int>(std::lround(s * static_cast<float>(c.frames - 1))), c.frames - 1);
 }
 
-void UnitSprites::update(const Camera& cam) {
+void UnitSprites::update(const Camera& cam, const math::Vec3& lightDir) {
     if (!enabled_) return;
     const math::Mat4& view = cam.view();
     const float camYaw = sprite::cameraYawDeg(view);
@@ -138,7 +138,10 @@ void UnitSprites::update(const Camera& cam) {
         b.frame = frameAt(*c, v->time(), sk ? anim::duration(*sk) : c->duration());
         auto& d = b.card->drawables().front();
         d.uvRect = sprite::frameRect(s, *c, b.frame, sprite::viewFor(s, b.facing));
-        b.card->setLocal(sprite::billboard(s, sprite::snapToTexels(feet, s.pixelsPerUnit), camYaw, pitch, pitch));
+        const math::Vec3 snapped = sprite::snapToTexels(feet, s.pixelsPerUnit);
+        d.hasShadowModel = true;
+        d.shadowModel = sprite::shadowCard(s, snapped, lightDir);
+        b.card->setLocal(sprite::billboard(s, snapped, camYaw, pitch, pitch));
     }
 }
 

@@ -73,6 +73,7 @@ private:
 
 float cameraYawDeg(const math::Mat4& view);
 float cameraPitchDeg(const math::Mat4& view);
+math::Mat4 shadowCard(const Sheet& s, const math::Vec3& feet, const math::Vec3& lightDir);
 math::Mat4 billboard(const Sheet& s, const math::Vec3& feet, float cameraYawDegrees,
                      float tiltDegrees = 0.0f, float foldPitchDegrees = 0.0f, float scale = 1.0f);
 math::Vec3 snapToTexels(const math::Vec3& p, float pixelsPerUnit);

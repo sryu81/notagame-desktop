@@ -25,6 +25,8 @@ public:
         bool castShadow = true;
         math::Vec4 uvRect{0.0f, 0.0f, 1.0f, 1.0f};
         bool alphaCutout = false;
+        bool hasShadowModel = false;
+        math::Mat4 shadowModel;
     };
 
     SceneNode() = default;

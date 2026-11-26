@@ -187,7 +187,10 @@ void SpriteLab::placeActors(Renderer& r) {
         if (const sprite::Clip* c = a.player.clip())
             d.uvRect = sprite::frameRect(s, *c, a.player.frame(), sprite::viewFor(s, a.facing));
         d.color = static_cast<int>(i) == picked_ ? math::Vec3(1.0f, 1.0f, 0.55f) : math::Vec3(1.0f);
-        a.node->setLocal(sprite::billboard(s, sprite::snapToTexels(a.feet, s.pixelsPerUnit), camYaw, tilt, viewPitch));
+        const math::Vec3 snapped = sprite::snapToTexels(a.feet, s.pixelsPerUnit);
+        d.hasShadowModel = true;
+        d.shadowModel = sprite::shadowCard(s, snapped, r.lightDir());
+        a.node->setLocal(sprite::billboard(s, snapped, camYaw, tilt, viewPitch));
     }
 }
 
@@ -388,6 +391,12 @@ void SpriteLab::update(float dt, Renderer& r) {
         const float stepDeg = kTurnDegPerSec * dt;
         yaw_ = std::fabs(yawTarget_ - yaw_) <= stepDeg ? yawTarget_ : yaw_ + std::copysign(stepDeg, yawTarget_ - yaw_);
         r.camera().setOrbitSnap(kPitch, yaw_);
+        if (yaw_ == yawTarget_ && std::fabs(yaw_) >= 360.0f) {
+            const float wrap = std::trunc(yaw_ / 360.0f) * 360.0f;
+            yaw_ -= wrap;
+            yawTarget_ -= wrap;
+            r.camera().setOrbitSnap(kPitch, yaw_);
+        }
     }
     for (Actor& a : actors_) {
         std::vector<int> events;

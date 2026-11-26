@@ -574,7 +574,7 @@ void Renderer::renderNodeShadow(const SceneNode* node) {
             sh->setUVRect(d.uvRect.x, d.uvRect.y, d.uvRect.z, d.uvRect.w);
             ++shadowStats_.cutoutDraws;
         }
-        sh->setModelMatrix(world.m);
+        sh->setModelMatrix(cutout && d.hasShadowModel ? d.shadowModel.m : world.m);
         d.model->draw();
         ++shadowStats_.draws;
         if (node->hasBoneMatrices()) ++shadowStats_.skinnedDraws;

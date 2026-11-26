@@ -38,7 +38,7 @@ public:
                 const LabAssets& assets);
     void setEnabled(bool on);
     bool enabled() const { return enabled_; }
-    void update(const Camera& cam);
+    void update(const Camera& cam, const math::Vec3& lightDir);
 
     size_t sheetCount() const { return sheets_.size(); }
     size_t boundCount() const { return bound_.size(); }

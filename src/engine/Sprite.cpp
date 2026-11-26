@@ -138,6 +138,10 @@ float cameraPitchDeg(const math::Mat4& view) {
     return math::degrees(std::asin(std::clamp(view.m[6], -1.0f, 1.0f)));
 }
 
+math::Mat4 shadowCard(const Sheet& s, const math::Vec3& feet, const math::Vec3& lightDir) {
+    return billboard(s, feet, math::degrees(std::atan2(lightDir.x, lightDir.z)), 0.0f, 0.0f);
+}
+
 math::Mat4 billboard(const Sheet& s, const math::Vec3& feet, float cameraYawDegrees,
                      float tiltDegrees, float foldPitchDegrees, float scale) {
     const float yaw = math::radians(cameraYawDegrees);
